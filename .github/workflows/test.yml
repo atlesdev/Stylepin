@@ -16,9 +16,12 @@ jobs:
       - run: npm run demo
       - run: npm pack --dry-run
       - name: Public URL smoke test
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'atlesdev/Stylepin'
         run: |
-          node bin/stylepin.js https://example.com --proof
+          Set-Location $env:RUNNER_TEMP
+          New-Item -ItemType Directory -Name stylepin-fresh | Out-Null
+          Set-Location stylepin-fresh
+          npx --yes github:atlesdev/Stylepin example.com --proof
           if ($LASTEXITCODE -ne 0) { exit 1 }
           if (!(Select-String -Path DESIGN.md -Pattern '## Typography' -Quiet)) { throw 'Missing type' }
           if (!(Test-Path DESIGN.proof.html)) { throw 'Missing proof' }
