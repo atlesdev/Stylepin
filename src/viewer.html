@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Stylepin · Inspect tokens</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f4f8;color:#22212b;font:14px/1.45 'Segoe UI',Arial,sans-serif;--accent:#623af1;--muted:#656473}
+header,.meta,footer,.row,.tabs,section,nav{display:flex;align-items:center}
+header{height:72px;padding:0 30px;border-bottom:1px solid #dedee6;background:white;gap:14px}
+.logo{display:flex;align-items:center;font-size:23px;font-weight:700;letter-spacing:-1px;gap:9px}
+.logo svg{width:32px;height:32px}
+header span{color:var(--muted);padding-left:16px;border-left:1px solid #dedee6}
+button{cursor:pointer;display:flex;align-items:center;border:0;font:inherit;color:inherit;background:none;justify-content:center}
+button:hover{background:#f3f2fa}button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#save{color:#fff;background:#252433;border-radius:9px;padding:10px 16px;margin-left:auto;font-weight:600;gap:9px;font-size:13px}
+#save:hover{background:var(--accent)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:24px;padding:24px;height:calc(100dvh - 72px)}
+article,aside{border:1px solid #dcdce5;border-radius:16px;background:white;overflow:hidden;box-shadow:0 3px 8px #23203b05;display:flex;flex-direction:column;min-height:0}
+.meta,footer{padding:16px 20px;gap:10px;min-height:56px}
+.meta strong{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.meta small{margin-left:auto;color:var(--muted);white-space:nowrap;font:12px Consolas,monospace}
+.dot{height:8px;width:8px;background:#25ac7c;border-radius:50%;flex:none}
+#stage{overflow:auto;flex:1;min-height:0;background:#eeedf4 radial-gradient(#cfced9 .7px,transparent 1px) 0 0/14px 14px;padding:24px;border-block:1px solid #e7e7ef}
+#sheet{position:relative;margin:auto;box-shadow:0 3px 16px #1a16311c}
+img{display:block;width:100%}
+#marks{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.mark{position:absolute;outline:2px dashed var(--accent);outline-offset:-2px;background:#7451ff0c;border-radius:3px}
+.current{outline:3px solid #7444ff;outline-offset:2px;box-shadow:0 0 0 2px white;background:#784dff14}
+.current:before{content:attr(data-caption);position:absolute;top:var(--dy,-31px);left:var(--dx,0);padding:3px 8px;font:12px/16px Consolas,monospace;border-radius:5px;color:white;background:var(--accent);white-space:nowrap}
+footer{font-size:13px;flex-wrap:wrap}
+#detail{color:var(--muted);overflow-wrap:anywhere;flex:1}
+nav{gap:8px}nav button{border:1px solid #dedde5;border-radius:7px;width:30px;height:30px;font-size:18px}
+nav button:disabled{opacity:.35;cursor:default}
+section{padding:22px 20px 6px;font-size:19px;font-weight:650;letter-spacing:-.5px}
+#total{font-size:12px;margin-left:auto;background:#f1efff;color:#5333c2;padding:3px 9px;border-radius:7px;letter-spacing:0}
+.hint{color:var(--muted);padding:0 20px 16px;font-size:13px}
+.tabs{padding:0 12px;border-bottom:1px solid #ecebf0;gap:4px}
+.tabs button{padding:10px 9px;font-size:13px;font-weight:600;border-bottom:2px solid transparent;color:var(--muted)}
+.tabs button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+#list{padding:10px;overflow:auto;min-height:0}
+.row{width:100%;padding:12px 10px;text-align:left;gap:12px;border-radius:10px;justify-content:flex-start;min-height:64px;border:1px solid transparent}
+.row[aria-pressed=true]{background:#f2efff;border-color:#cbbffc}
+.row i{font-style:normal;width:36px;height:36px;border-radius:10px;box-shadow:inset 0 0 0 1px #1811321c;display:grid;place-items:center;flex:none;background:#f8f8fc}
+.row b{font-weight:600;overflow-wrap:anywhere}
+.row small{margin-top:3px;display:block;color:var(--muted);font:12px/1.3 Consolas,monospace;overflow-wrap:anywhere}
+.row em{margin-left:auto;color:var(--muted);font:12px Consolas,monospace}
+@media(max-width:930px){main{padding:12px;gap:12px;grid-template-columns:minmax(0,1fr) 310px}#stage{padding:12px}.tabs button{padding-inline:6px}}
+@media(max-width:740px){header{padding:0 14px;height:60px}header span{display:none}main{height:auto;display:flex;flex-direction:column}article{height:55dvh;min-height:330px}aside{max-height:70dvh}.meta,footer{padding:10px 12px}.logo{font-size:19px}#save{padding:9px 11px;font-size:12px}.hint{padding-bottom:6px}.row{min-height:54px;padding:8px}section{padding-top:12px}.tabs{justify-content:space-around}.tabs button{padding-inline:4px}}
+</style>
+<header>
+<div class="logo"><svg viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="9" fill="#623af1"/><path stroke="white" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" d="M8 13V8h5m6 0h5v5m0 6v5h-5m-6 0H8v-5"/><circle cx="16" cy="16" r="3.5" fill="white"/></svg>Stylepin</div>
+<span>Token inspector</span>
+<button id="save"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4"/></svg>Save DESIGN.md</button>
+</header>
+<main>
+<article>
+<div class="meta"><div class="dot"></div><strong id="host"></strong><small id="size"></small></div>
+<div id="stage"><div id="sheet"><img alt="Sampled webpage"><div id="marks"></div></div></div>
+<footer><div id="detail" aria-live="polite"></div><nav aria-label="Matches"><button id="prev" aria-label="Previous match">←</button><span id="counter"></span><button id="next" aria-label="Next match">→</button></nav></footer>
+</article>
+<aside><section>Design tokens <span id="total"></span></section>
+<div class="hint">Choose a token to see where it appears.</div>
+<div class="tabs"></div><div id="list"></div></aside>
+</main>
+<script>
+const data = /*DATA*/
+const $ = selector => document.querySelector(selector)
+const create = (parent, tag, text) => {
+  const el = document.createElement(tag)
+  if (text !== undefined) el.textContent = text
+  parent.append(el)
+  return el
+}
+$('img').src = 'data:image/jpeg;base64,' + data.jpeg
+$('#sheet').style.maxWidth = data.width + 'px'
+$('#host').textContent = data.host
+$('#size').textContent = data.width + ' × ' + data.height
+$('#total').textContent = data.tokens.length + ' tokens'
+$('#save').onclick = () => {
+  const link = document.createElement('a')
+  link.href = URL.createObjectURL(new Blob([data.markdown], { type: 'text/markdown' }))
+  link.download = 'DESIGN.md'
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000)
+}
+let active, match
+function show(t, index = 0) {
+  active = t
+  match = (index + t.boxes.length) % t.boxes.length
+  const marks = $('#marks')
+  marks.replaceChildren()
+  for (const [i, [x,y,w,h]] of t.boxes.entries()) {
+    const mark = create(marks, 'div')
+    mark.className = 'mark'
+    Object.assign(mark.style, { left: 100*x/data.width+'%', top: 100*y/data.height+'%', width: 100*w/data.width+'%', height: 100*h/data.height+'%' })
+    if (i === match) {
+      mark.classList.add('current')
+      mark.dataset.caption = t.name
+      if (y * $('#sheet').clientWidth / data.width < 32) mark.style.setProperty('--dy','6px')
+      if (x > data.width * .65) mark.style.setProperty('--dx','-65px')
+    }
+  }
+  const stage = $('#stage'), selected = $('.current')
+  const top = selected.offsetTop + $('#sheet').offsetTop - stage.offsetTop
+  if (top < stage.scrollTop + 30 || top + selected.offsetHeight > stage.scrollTop + stage.clientHeight)
+    stage.scrollTop = Math.max(0, top - stage.clientHeight * .28)
+  $('#detail').textContent = t.uses.slice(0,3).map(u => u.role + ' ' + u.prop + ' ×' + u.count).join('   ·   ')
+  $('#counter').textContent = (match+1) + ' / ' + t.boxes.length + (t.count > t.boxes.length ? '+' : '')
+  $('#prev').disabled = $('#next').disabled = t.boxes.length < 2
+  for (const row of document.querySelectorAll('.row')) row.setAttribute('aria-pressed', row.token === t)
+}
+$('#prev').onclick = () => show(active, match-1)
+$('#next').onclick = () => show(active, match+1)
+function select(group, tab) {
+  for (const el of $('.tabs').children) el.setAttribute('aria-pressed', el === tab)
+  const list = $('#list')
+  list.replaceChildren()
+  const tokens = data.tokens.filter(t => t.group === group)
+  for (const t of tokens) {
+    const row = create(list,'button')
+    row.className = 'row'
+    row.token = t
+    const icon = create(row,'i')
+    let value = t.value
+    if (group === 'colors') icon.style.backgroundColor = value
+    else if (group === 'typography') {
+      icon.textContent = 'Aa'
+      icon.style.fontWeight = value.fontWeight
+      value = value.fontSize + ' / ' + value.fontWeight + ' · ' + value.fontFamily.split(',')[0]
+    } else if (group === 'rounded') {
+      icon.style.borderRadius = value
+      icon.style.border = '2px solid #8c79df'
+    } else {
+      const bar = create(icon,'div')
+      Object.assign(bar.style, {width: Math.min(32,parseFloat(value))+'px',height:'8px',background:'#8c79df'})
+    }
+    const label = create(row,'div')
+    create(label,'b',t.name)
+    create(label,'small',value)
+    create(row,'em','×'+t.count)
+    row.onclick = () => show(t)
+  }
+  list.scrollTop = 0
+  show(tokens.find(t => t.name === 'control-fill') || tokens[0])
+}
+for (const [group, name] of Object.entries({colors:'Colors',typography:'Type',spacing:'Spacing',rounded:'Radii'})) {
+  if (!data.tokens.some(t => t.group === group)) continue
+  const tab = create($('.tabs'),'button',name)
+  tab.onclick = () => select(group, tab)
+}
+$('.tabs button').click()
+$('img').addEventListener('load', () => show(active, match))
+</script>
+</html>

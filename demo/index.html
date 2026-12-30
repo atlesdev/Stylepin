@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forma Studio · Pulse 08</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{--accent:#ff5725;--paper:#f7f5ee;--ink:#20211f;--muted:#60605b;--line:#d9d7ce;background:var(--paper);color:var(--ink);font:18px/1.5 Arial,sans-serif;padding:0 5%}
+header,nav,section,footer,.actions,.brand,.art,.dots{display:flex;align-items:center}
+header,footer{justify-content:space-between;height:104px;border-bottom:1px solid var(--line)}
+.brand{font-size:30px;letter-spacing:-1.5px;font-weight:700;gap:12px}
+.brand:before{content:'';width:32px;height:32px;background:repeating-linear-gradient(90deg,var(--accent) 0 6px,transparent 6px 9px);transform:skew(-18deg)}
+nav{gap:40px}
+a{font-size:16px;color:inherit;text-decoration:none;font-weight:600}
+section{min-height:600px;padding:48px 0;gap:32px}
+article{flex:1}
+small,footer{font:600 14px/1.4 'Courier New',monospace;letter-spacing:1.2px}
+small{display:flex;align-items:center;gap:12px}
+small:before{content:'';width:10px;height:10px;background:var(--accent);border-radius:8px}
+h1{font-size:clamp(78px,8.6vw,136px);line-height:1;letter-spacing:-.085em;margin:24px 0}
+p{max-width:440px;color:var(--muted);font-size:24px;line-height:1.45;letter-spacing:-.6px}
+.actions{gap:32px;margin-top:40px}
+button{background:var(--accent);border:0;color:#181916;padding:18px 28px;border-radius:32px;font:700 18px/24px Arial,sans-serif}
+.art{justify-content:center;position:relative;width:53%;height:510px;background:#eae7de;border-radius:24px;overflow:hidden}
+.art:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 30%,#fff9,transparent 70%),linear-gradient(135deg,transparent 40%,#65534412)}
+svg{width:96%;position:relative;transform:rotate(-9deg);filter:drop-shadow(6px 26px 14px #432e1650)}
+footer{border-top:1px solid var(--line);border-bottom:none;height:86px}
+.dots{gap:8px}.dots i{width:10px;height:10px;background:var(--line);border-radius:8px}.dots i:first-child{background:var(--accent)}
+@media(max-width:920px){section{flex-direction:column;align-items:stretch}.art{width:100%;height:auto;aspect-ratio:1.4}nav{display:none}h1{font-size:18vw}p{font-size:20px}.actions{gap:16px}button{font-size:16px;padding:14px 18px}footer{font-size:11px}}
+@media(prefers-color-scheme:dark){body{--paper:#1f201d;--ink:#f7f5ee;--muted:#b9b8b1;--line:#454640}.art{background:#888880}}
+</style>
+<header><div class="brand">Forma</div><nav><a>Instruments</a><a>Journal</a><a>Support</a></nav><a>Bag (0)</a></header>
+<section><article><small>RHYTHM MACHINE &nbsp; / &nbsp; 01</small><h1>Pulse 08</h1>
+<p>Eight voices, sixteen steps. A pocket-sized drum machine for making beats away from the screen.</p>
+<div class="actions"><button>Pre-order · $249</button><a>Listen to demo ↗</a></div></article>
+<div class="art">
+<svg viewBox="0 0 660 460" role="img" aria-label="Cream drum machine with orange pads and charcoal knobs">
+<defs>
+<linearGradient id="case" x2=".3" y2="1"><stop stop-color="#fffef7"/><stop offset="1" stop-color="#d9d5c7"/></linearGradient>
+<linearGradient id="pad" x2="0" y2="1"><stop stop-color="#555450"/><stop offset="1" stop-color="#282825"/></linearGradient>
+<radialGradient id="dial" cx=".3" cy=".2" r=".8"><stop stop-color="#555450"/><stop offset="1" stop-color="#242422"/></radialGradient>
+<pattern id="grill" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.1" fill="#474641"/></pattern>
+<g id="knob"><circle r="34" fill="#473924" opacity=".15" cy="6"/><circle r="30" fill="#1e1d1b" cy="4"/><circle r="29" fill="url(#dial)" stroke="#606059"/><path stroke="ivory" stroke-width="3" d="M0 -26v15"/></g>
+</defs>
+<rect x="42" y="70" width="576" height="339" rx="23" fill="#888476"/>
+<rect x="42" y="62" width="576" height="340" rx="23" fill="#b7b3a6"/>
+<rect x="42" y="55" width="576" height="338" rx="23" fill="url(#case)" stroke="white" stroke-width="2"/>
+<g font-family="Arial" font-weight="bold" fill="#282825"><text x="74" y="103" font-size="27" letter-spacing="-1.5">Forma</text><text x="165" y="102" font-size="13">P–08</text></g>
+<rect x="418" y="78" width="168" height="32" rx="4" fill="url(#grill)"/>
+<rect x="74" y="133" width="156" height="72" rx="8" fill="#21221f"/>
+<text x="88" y="180" fill="#ff6a2b" font-family="monospace" font-size="38">128<tspan font-size="13"> BPM</tspan></text>
+<g id="controls"></g><g id="pads"></g></svg>
+</div></section>
+<footer>01 &nbsp; / &nbsp; 03<div class="dots"><i></i><i></i><i></i></div>DESIGNED IN BAKU</footer>
+<script>
+for (let i = 0; i < 4; i++) {
+  const x = 290 + i * 88
+  document.querySelector('#controls').innerHTML += '<use href="#knob" transform="translate('+x+' 168) rotate('+[-48,28,68,-10][i]+')"/><text x="'+x+'" y="222" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="9">'+['TUNE','TONE','DECAY','LEVEL'][i]+'</text>'
+}
+for (let i = 0; i < 16; i++) {
+  const x = 74 + i%8*65, y = i<8 ? 244 : 310
+  const fill = [0,3,10,14].includes(i) ? '#ff5725' : i>11 ? 'url(#case)' : 'url(#pad)'
+  document.querySelector('#pads').innerHTML += '<g transform="translate('+x+' '+y+')"><rect width="56" height="54" y="4" rx="8" fill="#645e55"/><rect width="56" height="54" rx="8" fill="'+fill+'" stroke="#0002"/><text font-family="Arial" font-size="11" font-weight="bold" x="8" y="17" fill="'+(fill==='url(#pad)'?'white':'#282825')+'">'+String(i+1).padStart(2,0)+'</text></g>'
+}
+</script>
+</html>

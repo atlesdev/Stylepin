@@ -1,0 +1,25 @@
+{
+  "name": "stylepin",
+  "version": "0.1.0",
+  "description": "Turn a rendered page into DESIGN.md and trace tokens back to the screenshot.",
+  "license": "MIT",
+  "repository": "github:atlesdev/Stylepin",
+  "bin": {
+    "stylepin": "bin/stylepin.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "demo"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node bin/stylepin.js --demo --proof --out demo-output/DESIGN.md --force"
+  },
+  "dependencies": {
+    "playwright-core": "1.62.1"
+  }
+}

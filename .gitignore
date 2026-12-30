@@ -1,0 +1,7 @@
+node_modules/
+.env*
+*.tgz
+*.proof.html
+demo-output/
+/DESIGN.md
+.DS_Store

@@ -1,0 +1,24 @@
+name: CLI checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: npm run demo
+      - run: npm pack --dry-run
+      - name: Public URL smoke test
+        if: github.event_name == 'push'
+        run: |
+          node bin/stylepin.js https://example.com --proof
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          if (!(Select-String -Path DESIGN.md -Pattern '## Typography' -Quiet)) { throw 'Missing type' }
+          if (!(Test-Path DESIGN.proof.html)) { throw 'Missing proof' }
